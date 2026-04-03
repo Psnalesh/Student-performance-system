@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Mentor Dashboard</h1>
+            <p>Smart Student Performance System</p>
+        </header>
+
+        <div class="dashboard-content">
+            <aside class="sidebar">
+                <nav>
+                    <button class="nav-btn active" id="btn-students">Students</button>
+                    <button class="nav-btn" id="btn-reports">Reports</button>
+                </nav>
+            </aside>
+
+            <main class="main-panel">
+                <!-- Students View -->
+                <section id="view-students" class="view active">
+                    <div class="actions-bar">
+                        <input type="text" id="search-regno" placeholder="Search by RegNo...">
+                        <button class="btn btn-primary" id="btn-add-student">+ Add Student</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>RegNo</th>
+                                    <th>Name</th>
+                                    <th>CAT1</th>
+                                    <th>CAT2</th>
+                                    <th>FAT</th>
+                                    <th>Total</th>
+                                    <th>Average</th>
+                                    <th>Grade</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data injected via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Reports View -->
+                <section id="view-reports" class="view">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Highest Total</h3>
+                            <p class="stat-value" id="stat-highest">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Lowest Total</h3>
+                            <p class="stat-value" id="stat-lowest">-</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Class Average</h3>
+                            <p class="stat-value" id="stat-average">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="reports-split">
+                        <div class="report-card">
+                            <h3>Topper(s)</h3>
+                            <ul id="list-toppers" class="toppers-list">
+                            </ul>
+                        </div>
+                        <div class="report-card">
+                            <h3>Grade Distribution</h3>
+                            <div class="grade-distribution" id="grade-dist">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="student-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Add Student</h2>
+            <form id="student-form">
+                <div class="input-group">
+                    <label for="regno">RegNo</label>
+                    <input type="text" id="regno" required>
+                </div>
+                <div class="input-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="input-group">
+                    <label for="cat1">CAT1 (0-100)</label>
+                    <input type="number" id="cat1" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label for="cat2">CAT2 (0-100)</label>
+                    <input type="number" id="cat2" min="0" max="100" required>
+                </div>
+                <div class="input-group">
+                    <label for="fat">FAT (0-100)</label>
+                    <input type="number" id="fat" min="0" max="100" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
