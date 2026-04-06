@@ -50,7 +50,7 @@ void StudentManager::saveToFile() {
 }
 
 bool StudentManager::addStudent(const Student& s) {
-    if (s.cat1 < 0 || s.cat1 > 100 || s.cat2 < 0 || s.cat2 > 100 || s.fat < 0 || s.fat > 100) return false;
+    if (s.cat1 < 0 || s.cat1 > 50 || s.cat2 < 0 || s.cat2 > 50 || s.fat < 0 || s.fat > 100) return false;
     
     if (searchStudent(s.regno) != nullptr) return false; // Duplicate
     
@@ -62,7 +62,7 @@ bool StudentManager::addStudent(const Student& s) {
 }
 
 bool StudentManager::updateStudent(const std::string& regno, int cat1, int cat2, int fat) {
-    if (cat1 < 0 || cat1 > 100 || cat2 < 0 || cat2 > 100 || fat < 0 || fat > 100) return false;
+    if (cat1 < 0 || cat1 > 50 || cat2 < 0 || cat2 > 50 || fat < 0 || fat > 100) return false;
     for (auto& s : students) {
         if (s.regno == regno) {
             s.cat1 = cat1;

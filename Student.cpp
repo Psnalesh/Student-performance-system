@@ -9,13 +9,10 @@ Student::Student(std::string r, std::string n, int c1, int c2, int f)
 
 void Student::computeGrade() {
     total_marks = cat1 + cat2 + fat;
-    // Assuming CAT1(100), CAT2(100), and FAT(100) -> sum out of 300
-    // Then weight them or if they are each 100 then average is total / 3
-    // By convention if total is say out of 100, we need to adapt.
-    // The requirement says "marks range 0-100" and total = CAT1+CAT2+FAT.
+    // CAT1(50), CAT2(50), and FAT(100) -> sum out of 200
     
-    // Average
-    average = total_marks / 3.0;
+    // Average (out of 100)
+    average = total_marks / 2.0;
 
     // Grades based on Average
     if (average >= 90) {
